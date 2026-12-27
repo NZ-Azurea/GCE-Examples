@@ -1,0 +1,7 @@
+# Review each new file explicitly before publication.
+*
+!*/
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE

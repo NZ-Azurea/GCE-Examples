@@ -1,0 +1,8 @@
+[project]
+name = "iris-classifier"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = ["iris-scaler", "numpy>=2.1", "scikit-learn>=1.6"]
+
+[tool.uv.sources]
+iris-scaler = { path = "bindings/cpp" }

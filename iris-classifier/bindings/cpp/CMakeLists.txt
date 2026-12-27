@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.15...4.0)
+project(iris_scaler LANGUAGES CXX)
+find_package(pybind11 CONFIG REQUIRED)
+pybind11_add_module(iris_scaler MODULE src/main.cpp)
+install(TARGETS iris_scaler DESTINATION .)

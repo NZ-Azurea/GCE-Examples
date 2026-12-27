@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.15...4.0)
+project(cpp_math LANGUAGES CXX)
+find_package(pybind11 CONFIG REQUIRED)
+pybind11_add_module(cpp_math MODULE src/main.cpp)
+install(TARGETS cpp_math DESTINATION .)

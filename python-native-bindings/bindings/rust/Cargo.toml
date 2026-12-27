@@ -1,0 +1,13 @@
+[package]
+name = "rust_math"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "rust_math"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.28.2", features = ["extension-module", "abi3-py310"] }
+
+[workspace]

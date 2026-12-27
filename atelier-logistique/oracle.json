@@ -1,0 +1,40 @@
+{
+  "admis": 30,
+  "cartons": {"Grand": 2, "Isotherme": 5, "Petit": 6, "Renforce": 6},
+  "commandes": 36,
+  "controle": "OK",
+  "doublons": 1,
+  "finance_centimes": {
+    "avoirs": 700,
+    "emballage": 3930,
+    "fret": 17485,
+    "marchandises": 59600,
+    "marge": 31085,
+    "ventes": 112800
+  },
+  "receptions": 37,
+  "reprises": 3,
+  "service": {
+    "dans_delai": 14,
+    "expediees": 15,
+    "express_expediees": 10,
+    "transporteurs": {"Colis Routier": 5, "Express National": 6, "Frigo 24": 3, "Frigo Ouest": 1}
+  },
+  "statuts": {
+    "blocage_qualite": 2,
+    "expedie": 15,
+    "rejet": 6,
+    "report_preparation": 5,
+    "report_transport": 3,
+    "rupture": 4,
+    "sans_transport": 1
+  },
+  "stock": {
+    "T01": {"disponible": 17, "expedie": 9, "reserve_non_expedie": 6},
+    "T02": {"disponible": 8, "expedie": 11, "reserve_non_expedie": 0},
+    "T03": {"disponible": 7, "expedie": 8, "reserve_non_expedie": 6},
+    "T04": {"disponible": 1, "expedie": 5, "reserve_non_expedie": 6},
+    "T05": {"disponible": 0, "expedie": 6, "reserve_non_expedie": 8},
+    "T06": {"disponible": 22, "expedie": 1, "reserve_non_expedie": 13}
+  }
+}

@@ -1,0 +1,9 @@
+[project]
+name = "gce-python-project"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = ["rust-math", "cpp-math"]
+
+[tool.uv.sources]
+rust-math = { path = "bindings/rust" }
+cpp-math = { path = "bindings/cpp" }

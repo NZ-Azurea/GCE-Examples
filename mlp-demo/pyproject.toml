@@ -1,0 +1,25 @@
+[project]
+name = "gce-fashion-mlp-consumer"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "gce-fashion-mlp-cuda",
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'win32' or sys_platform == 'linux'"]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+gce-fashion-mlp-cuda = { workspace = true }
+
+[tool.uv.workspace]
+members = [
+    "vendor/library/mlp-158d76a0",
+]

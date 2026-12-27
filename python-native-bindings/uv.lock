@@ -1,0 +1,28 @@
+version = 1
+revision = 5
+requires-python = ">=3.13"
+
+[[package]]
+name = "cpp-math"
+version = "0.1.0"
+source = { directory = "bindings/cpp" }
+
+[[package]]
+name = "gce-python-project"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "cpp-math" },
+    { name = "rust-math" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "cpp-math", directory = "bindings/cpp" },
+    { name = "rust-math", directory = "bindings/rust" },
+]
+
+[[package]]
+name = "rust-math"
+version = "0.1.0"
+source = { directory = "bindings/rust" }

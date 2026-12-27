@@ -1,0 +1,2 @@
+# Preserve the exact bytes of sources referenced by project snapshots.
+* -text

@@ -1,0 +1,594 @@
+{
+  "contract": {
+    "id": "gce.core.project",
+    "version": "0.5.0"
+  },
+  "projectId": "gce-example-python-greeter",
+  "revision": "revision-mua0vbtu-12",
+  "requiredFeatures": [
+    {
+      "id": "gce.project.linked_records",
+      "version": "0.1.0"
+    },
+    {
+      "id": "gce.project.owned_authored_content",
+      "version": "0.1.0"
+    },
+    {
+      "id": "gce.project.linked_instances",
+      "version": "0.1.0"
+    },
+    {
+      "id": "gce.project.portability_report",
+      "version": "0.1.0"
+    },
+    {
+      "id": "gce.python.string_function_provider",
+      "version": "0.1.0"
+    },
+    {
+      "id": "gce.python.declared_launch",
+      "version": "0.1.0"
+    }
+  ],
+  "graphBundle": {
+    "contract": {
+      "id": "gce.core.graph",
+      "version": "0.1.0"
+    },
+    "definitions": [
+      {
+        "id": "gce.example.python.greeter",
+        "version": "1.0.0",
+        "ports": [
+          {
+            "id": "name",
+            "direction": "input",
+            "semanticClass": "value",
+            "semanticVersion": "0.1.0",
+            "cardinality": {
+              "minimumConnections": 0,
+              "maximumConnections": 1
+            },
+            "logicalType": {
+              "id": "gce.type.core.string",
+              "version": "0.1.0",
+              "configuration": {}
+            },
+            "availability": {
+              "id": "gce.graph.availability.activation_scoped",
+              "version": "0.1.0",
+              "configuration": {}
+            },
+            "retention": {
+              "id": "gce.graph.retention.activation_scoped",
+              "version": "0.1.0",
+              "configuration": {}
+            },
+            "inputGroupRole": {
+              "id": "gce.graph.input.required_correlated",
+              "version": "0.1.0",
+              "configuration": {}
+            }
+          },
+          {
+            "id": "greeting",
+            "direction": "output",
+            "semanticClass": "value",
+            "semanticVersion": "0.1.0",
+            "cardinality": {
+              "minimumConnections": 0,
+              "maximumConnections": null
+            },
+            "logicalType": {
+              "id": "gce.type.core.string",
+              "version": "0.1.0",
+              "configuration": {}
+            },
+            "availability": {
+              "id": "gce.graph.availability.activation_scoped",
+              "version": "0.1.0",
+              "configuration": {}
+            },
+            "retention": {
+              "id": "gce.graph.retention.activation_scoped",
+              "version": "0.1.0",
+              "configuration": {}
+            }
+          }
+        ],
+        "rootBehaviors": [
+          {
+            "id": "demand_target_export",
+            "version": "0.1.0",
+            "configuration": {}
+          }
+        ],
+        "semanticReferences": [
+          {
+            "id": "com.example.greeter.greet",
+            "version": "1.0.0",
+            "configuration": {}
+          }
+        ],
+        "inputGroups": [
+          {
+            "id": "run",
+            "inputPorts": [
+              "name"
+            ],
+            "joinPolicy": {
+              "id": "gce.join.all_correlated",
+              "version": "0.1.0",
+              "configuration": {}
+            }
+          }
+        ]
+      }
+    ],
+    "graph": {
+      "id": "greeter-graph",
+      "nodes": [
+        {
+          "id": "greeter-impl",
+          "definition": {
+            "id": "gce.example.python.greeter",
+            "version": "1.0.0"
+          },
+          "configuration": {}
+        }
+      ],
+      "edges": []
+    }
+  },
+  "valuesCatalog": {
+    "contract": {
+      "id": "gce.core.values",
+      "version": "0.1.0"
+    },
+    "types": [
+      {
+        "id": "gce.type.core.string",
+        "version": "0.1.0",
+        "expression": {
+          "kind": "string",
+          "encoding": "utf-8",
+          "normalization": "none"
+        }
+      }
+    ],
+    "converters": [],
+    "values": [],
+    "ownershipStates": [],
+    "resourceContracts": [],
+    "resourceReferences": []
+  },
+  "publicInterface": {
+    "contract": {
+      "id": "gce.core.project.public_interface",
+      "version": "0.2.0"
+    },
+    "publishedContract": {
+      "id": "com.example.greeter",
+      "version": "1.0.0"
+    },
+    "capabilities": [
+      {
+        "id": "com.example.greeter.greet",
+        "version": "1.0.0",
+        "kind": "value_operation",
+        "ports": [
+          {
+            "id": "name",
+            "nodeId": "greeter-impl",
+            "portId": "name",
+            "direction": "input",
+            "semanticClass": "value",
+            "semanticVersion": "0.1.0",
+            "cardinality": {
+              "minimumConnections": 0,
+              "maximumConnections": 1
+            },
+            "logicalType": {
+              "id": "gce.type.core.string",
+              "version": "0.1.0",
+              "configuration": {}
+            },
+            "availability": {
+              "id": "gce.graph.availability.activation_scoped",
+              "version": "0.1.0",
+              "configuration": {}
+            },
+            "retention": {
+              "id": "gce.graph.retention.activation_scoped",
+              "version": "0.1.0",
+              "configuration": {}
+            },
+            "inputGroupRole": {
+              "id": "gce.graph.input.required_correlated",
+              "version": "0.1.0",
+              "configuration": {}
+            }
+          },
+          {
+            "id": "greeting",
+            "nodeId": "greeter-impl",
+            "portId": "greeting",
+            "direction": "output",
+            "semanticClass": "value",
+            "semanticVersion": "0.1.0",
+            "cardinality": {
+              "minimumConnections": 0,
+              "maximumConnections": null
+            },
+            "logicalType": {
+              "id": "gce.type.core.string",
+              "version": "0.1.0",
+              "configuration": {}
+            },
+            "availability": {
+              "id": "gce.graph.availability.activation_scoped",
+              "version": "0.1.0",
+              "configuration": {}
+            },
+            "retention": {
+              "id": "gce.graph.retention.activation_scoped",
+              "version": "0.1.0",
+              "configuration": {}
+            }
+          }
+        ],
+        "xPythonBinding": {
+          "contract": {
+            "id": "gce.python.function_binding",
+            "version": "0.1.0"
+          },
+          "sourceId": "greeter-source",
+          "function": "greet",
+          "parameters": [
+            {
+              "portId": "name",
+              "name": "name"
+            }
+          ],
+          "returnPortId": "greeting"
+        }
+      }
+    ]
+  },
+  "authoredSources": [
+    {
+      "id": "greeter-source",
+      "revision": "source-revision-mua0vbtu-z",
+      "text": "def greet(name, surname = \"NZ\"):\n    return f\"Hello, {name} {surname}!\"\n    #TEST"
+    }
+  ],
+  "sourceBindings": [
+    {
+      "graphId": "greeter-graph",
+      "nodeId": "greeter-impl",
+      "sourceId": "greeter-source"
+    }
+  ],
+  "policies": {
+    "generatedArtifacts": "excluded",
+    "localState": "excluded"
+  },
+  "metadata": {
+    "purpose": "M3 real Python Greeter"
+  },
+  "projectEnvironments": [
+    {
+      "contract": {
+        "id": "gce.core.deployment",
+        "version": "0.1.0"
+      },
+      "environmentLock": {
+        "authoritativeInputs": [],
+        "profile": {
+          "id": "gce.profile.python.windows",
+          "version": "0.1.0"
+        },
+        "revision": "python-windows-lock-r1"
+      },
+      "profile": {
+        "authorities": [],
+        "id": {
+          "id": "gce.profile.python.windows",
+          "version": "0.1.0"
+        },
+        "platform": {
+          "architecture": "x86_64",
+          "operatingSystem": "windows"
+        },
+        "requiredCapabilities": [
+          {
+            "id": "gce.worker.local_process",
+            "version": "0.1.0"
+          }
+        ],
+        "requiredTools": [
+          {
+            "id": "gce.tool.python.interpreter",
+            "version": "0.1.0"
+          }
+        ]
+      }
+    },
+    {
+      "contract": {
+        "id": "gce.core.deployment",
+        "version": "0.1.0"
+      },
+      "environmentLock": {
+        "authoritativeInputs": [],
+        "profile": {
+          "id": "gce.profile.python.linux",
+          "version": "0.1.0"
+        },
+        "revision": "python-linux-lock-r1"
+      },
+      "profile": {
+        "authorities": [],
+        "id": {
+          "id": "gce.profile.python.linux",
+          "version": "0.1.0"
+        },
+        "platform": {
+          "architecture": "x86_64",
+          "operatingSystem": "linux"
+        },
+        "requiredCapabilities": [
+          {
+            "id": "gce.worker.local_process",
+            "version": "0.1.0"
+          }
+        ],
+        "requiredTools": [
+          {
+            "id": "gce.tool.python.interpreter",
+            "version": "0.1.0"
+          }
+        ]
+      }
+    }
+  ],
+  "capabilityRequestSets": [
+    {
+      "contract": {
+        "id": "gce.security.capabilities",
+        "version": "0.1.0"
+      },
+      "id": "python-windows-capabilities",
+      "requests": [
+        {
+          "capability": {
+            "id": "gce.process.execute",
+            "version": "0.1.0"
+          },
+          "parameters": {
+            "executables": [
+              "python"
+            ]
+          },
+          "scope": {
+            "deploymentId": "python-windows-deployment",
+            "projectId": "gce-example-python-greeter"
+          }
+        }
+      ],
+      "revision": "capset-r1"
+    },
+    {
+      "contract": {
+        "id": "gce.security.capabilities",
+        "version": "0.1.0"
+      },
+      "id": "python-linux-capabilities",
+      "requests": [
+        {
+          "capability": {
+            "id": "gce.process.execute",
+            "version": "0.1.0"
+          },
+          "parameters": {
+            "executables": [
+              "python3"
+            ]
+          },
+          "scope": {
+            "deploymentId": "python-linux-deployment",
+            "projectId": "gce-example-python-greeter"
+          }
+        }
+      ],
+      "revision": "capset-r1"
+    }
+  ],
+  "launchProfiles": [
+    {
+      "contract": {
+        "id": "gce.core.deployment",
+        "version": "0.1.0"
+      },
+      "launchProfile": {
+        "components": [
+          {
+            "capabilityRequestSet": {
+              "id": "python-windows-capabilities",
+              "revision": "capset-r1"
+            },
+            "configurationRevision": "config-r1",
+            "deployment": {
+              "deploymentId": "python-windows-deployment",
+              "deploymentRevision": "deployment-r1"
+            },
+            "entryPoint": {
+              "id": "com.example.greeter.greet",
+              "version": "1.0.0"
+            },
+            "environment": {
+              "lockRevision": "python-windows-lock-r1",
+              "profile": {
+                "id": "gce.profile.python.windows",
+                "version": "0.1.0"
+              }
+            },
+            "failurePolicy": {
+              "policy": {
+                "id": "gce.orchestration.failure.stop_group",
+                "version": "0.1.0"
+              },
+              "scope": "startup_readiness"
+            },
+            "id": "greeter",
+            "lifecycleControl": {
+              "allowedOperations": [
+                "start",
+                "inspect"
+              ],
+              "ownership": "gce_managed"
+            },
+            "observability": {
+              "mode": {
+                "id": "gce.observability.boundary",
+                "version": "0.1.0"
+              }
+            },
+            "project": {
+              "projectId": "gce-example-python-greeter",
+              "definitionRevision": "revision-mua0vbtu-12",
+              "graphId": "greeter-graph"
+            },
+            "role": {
+              "id": "gce.orchestration.role.finite",
+              "version": "0.1.0"
+            },
+            "secretReferences": [],
+            "startup": {
+              "dependsOn": [],
+              "readiness": {
+                "provider": {
+                  "id": "gce.orchestration.readiness.terminal_success",
+                  "version": "0.1.0"
+                },
+                "timeoutMilliseconds": 30000
+              }
+            }
+          }
+        ],
+        "id": "python-windows-launch",
+        "revision": "revision-mua0vbtu-12"
+      }
+    },
+    {
+      "contract": {
+        "id": "gce.core.deployment",
+        "version": "0.1.0"
+      },
+      "launchProfile": {
+        "components": [
+          {
+            "capabilityRequestSet": {
+              "id": "python-linux-capabilities",
+              "revision": "capset-r1"
+            },
+            "configurationRevision": "config-r1",
+            "deployment": {
+              "deploymentId": "python-linux-deployment",
+              "deploymentRevision": "deployment-r1"
+            },
+            "entryPoint": {
+              "id": "com.example.greeter.greet",
+              "version": "1.0.0"
+            },
+            "environment": {
+              "lockRevision": "python-linux-lock-r1",
+              "profile": {
+                "id": "gce.profile.python.linux",
+                "version": "0.1.0"
+              }
+            },
+            "failurePolicy": {
+              "policy": {
+                "id": "gce.orchestration.failure.stop_group",
+                "version": "0.1.0"
+              },
+              "scope": "startup_readiness"
+            },
+            "id": "greeter",
+            "lifecycleControl": {
+              "allowedOperations": [
+                "start",
+                "inspect"
+              ],
+              "ownership": "gce_managed"
+            },
+            "observability": {
+              "mode": {
+                "id": "gce.observability.boundary",
+                "version": "0.1.0"
+              }
+            },
+            "project": {
+              "projectId": "gce-example-python-greeter",
+              "definitionRevision": "revision-mua0vbtu-12",
+              "graphId": "greeter-graph"
+            },
+            "role": {
+              "id": "gce.orchestration.role.finite",
+              "version": "0.1.0"
+            },
+            "secretReferences": [],
+            "startup": {
+              "dependsOn": [],
+              "readiness": {
+                "provider": {
+                  "id": "gce.orchestration.readiness.terminal_success",
+                  "version": "0.1.0"
+                },
+                "timeoutMilliseconds": 30000
+              }
+            }
+          }
+        ],
+        "id": "python-linux-launch",
+        "revision": "revision-mua0vbtu-12"
+      }
+    }
+  ],
+  "xSharedView": {
+    "contract": {
+      "id": "gce.project.shared_view",
+      "version": "0.1.0"
+    },
+    "graphId": "greeter-graph",
+    "title": "Python Greeter",
+    "nodes": {
+      "greeter-impl": {
+        "position": {
+          "x": 400,
+          "y": 220
+        },
+        "title": "Greet name",
+        "presenterId": "standard"
+      }
+    },
+    "edges": {},
+    "backplates": [
+      {
+        "id": "greeter-boundary",
+        "position": {
+          "x": 40,
+          "y": 120
+        },
+        "width": 1020,
+        "height": 320,
+        "title": "PYTHON / HELLO WORLD",
+        "annotation": "A public value enters the Python function and returns as a public value.",
+        "color": "#171b20",
+        "members": ["greeter-impl"]
+      }
+    ]
+  }
+}
