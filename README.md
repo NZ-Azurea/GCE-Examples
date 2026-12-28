@@ -21,7 +21,7 @@ Pour la détection automatique, copie les dossiers individuels directement dans 
 | [Bindings Python](python-native-bindings/) | Appels Rust et C++ depuis Python | Python 3.13, uv, Cargo, CMake, compilateur C++ |
 | [Iris](iris-classifier/) | Classification, courbes et matrice de confusion | Python 3.13, uv, CMake, C++ |
 | [Iris avec boucle](iris-training-loop/) | Une époque par tour de sous-graphe | Même environnement qu'Iris |
-| [Réseau hydrique](reseau-hydrique/) | Bilan de 36 secteurs | Compiler la DLL **avant ouverture** selon le guide du projet |
+| [Réseau hydrique](reseau-hydrique/) | Bilan de 36 secteurs | Compiler la DLL **avant le premier Run** selon le guide du projet |
 | [MLP](mlp-demo/) | Entraînement sur GPU avec une bibliothèque liée | Python 3.12, uv, PyTorch, GPU NVIDIA compatible |
 
 La préparation peut télécharger des dépendances et compiler du code local. Consulte les sources avant d'autoriser l'exécution. Aucun jeton ni compte cloud n'est requis par les exemples.

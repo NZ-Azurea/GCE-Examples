@@ -2,7 +2,7 @@
 
 Ce projet GCE simule une relève synthétique sur 36 secteurs répartis dans six régions. Les bilans suivent le captage, la potabilisation, la réserve incendie, la distribution et les stocks. Toutes les valeurs métier sont des entiers.
 
-1. Compile d'abord la DLL avec les commandes ci-dessous, puis ouvre `reseau-hydrique` dans GCE.
+1. Ouvre `reseau-hydrique` dans GCE. Compile la DLL avec les commandes ci-dessous avant le premier Run.
 2. Dans **Project setup → Python**, préparer l'environnement. Le projet a été vérifié avec Python 3.13 et la DLL compilée pour Windows x64.
 3. Dans **Main**, ajuster le graphe à la vue. Lancer **Run project**. La sortie `summary` détaille les 36 bilans. Les deux matrices donnent le volume disponible et le déficit. Chaque ligne représente une région et chaque colonne un secteur de la région.
 4. Chercher **Secteur 36** pour suivre ses blocs jusqu'au bilan matière, ou ouvrir **Aiguillage tarifaire** pour inspecter les voies normale et de secours.
