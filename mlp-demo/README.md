@@ -2,7 +2,7 @@
 
 Ouvre le dossier `mlp-demo` dans GCE. Prépare l'environnement de la bibliothèque liée dans **Setup**. Ce test nécessite Python 3.12, PyTorch 2.10.0 (cu130) et un GPU NVIDIA avec pilote compatible CUDA. Le téléchargement de PyTorch est volumineux.
 
-Le graphe enchaîne **Dataset → Prepare → Train → Evaluate**. La version utilisée est figée dans `vendor/library/mlp-158d76a0`. Le dossier `child` permet de tester les modifications séparément. Modifier cette copie ne met pas à jour le lien du parent automatiquement.
+Le graphe enchaîne **Dataset → Prepare → Train → Evaluate**. Les quatre blocs utilisent la [version figée de la bibliothèque](vendor/library/mlp-158d76a0/). GCE vérifie son empreinte avant de charger ses sources. Pour expérimenter, modifie la [copie de travail](child/). Le graphe principal conserve sa version tant que tu ne mets pas la référence à jour.
 
 ## Dataset provenance
 
